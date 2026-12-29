@@ -121,8 +121,9 @@ Healthcare-Claims-Fraud-Detection/
 │   └── 02_Provider_Risk_Analysis.ipynb
 │
 ├── Dashboard/
-│   └── Healthcare_FWA_dashboard.pbix
-│    
+│    ├── Healthcare_FWA_dashboard.pbix
+│    └── Healthcare_FWA_Dashboard.pdf
+│
 ├── Reports/
 │   └── Healthcare_Claims_FWA_Analysis_Report.pdf
 │
