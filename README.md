@@ -2,41 +2,43 @@
 
 ### Identifying High-Risk Providers & Recoverable Spend
 
-This project focuses on detecting potential Fraud, Waste, and Abuse (FWA) in healthcare claims data. The goal is to identify high-risk providers, estimate recoverable spend, and help prioritize investigation efforts.
+This project focuses on detecting potential Fraud, Waste, and Abuse (FWA) in healthcare claims. It identifies high-risk providers, estimates recoverable spend, and prioritizes investigation targets using statistical anomaly detection and risk scoring.
 
 ---
 
 ## Business Problem
 
-Health insurers lose significant money every year due to overbilling, upcoding, unbundling, and fraud. A small number of providers usually drive most of the financial leakage. Without systematic detection, the company continues paying inflated or fabricated claims.
+Health insurers lose significant amounts every year due to overbilling, upcoding, unbundling, and fraud. A small number of providers typically drive most of the leakage. Without systematic detection, inflated or fabricated claims continue to be paid.
 
-This project builds a data-driven system that flags abnormal billing behavior at the provider level and quantifies potential recoverable amount.
+This project builds a data-driven system to flag abnormal provider billing behavior and quantify potential recoverable amount.
 
 ---
 
-## Project Objective
+## Project Objectives
 
 - Detect providers with statistically abnormal billing patterns
-- Estimate recoverable spend
+- Estimate recoverable spend at provider level
 - Rank high-risk providers for investigation prioritization
-- Present insights through an interactive Power BI dashboard
+- Deliver insights through an interactive Power BI dashboard
 
 ---
 
 ## Data Sources
 
 - Train.csv (Provider + Potential Fraud label)
-- Beneficiarydata.csv
-- Inpatientdata.csv
-- Outpatientdata.csv
+- Train_Beneficiarydata.csv
+- Train_Inpatientdata.csv
+- Train_Outpatientdata.csv
 
-**Dataset Source:** Medicare Provider Fraud Detection Dataset (Mendeley)
+**Source:** Medicare Provider Fraud Detection Dataset (Mendeley Data)
+
+> Note: Large files are not included in this repository due to GitHub size limits. Please download the original dataset from Mendeley.
 
 ---
 
-## Tools Used
+## Tools & Technologies
 
-- **Python** (Pandas, NumPy) – Data cleaning, feature engineering & risk scoring
+- **Python** (Pandas, NumPy) – Data cleaning, feature engineering, risk scoring
 - **Power BI** – Interactive dashboard and visualization
 - **Excel / Power Query** – Supporting data preparation
 
@@ -72,8 +74,8 @@ This project builds a data-driven system that flags abnormal billing behavior at
 - Total Estimated Recoverable Spend: **$523.23 Million**
 - High-Risk Providers Identified: **82**
 - Fraud Rate: **9.4%**
-- Risk is highly concentrated among the top providers
-- Focusing on the top 10–15 providers can improve recovery efficiency
+- Top 10 providers account for approximately **6.3%** of total recoverable spend
+- Although concentration is moderate, the top providers still represent the highest priority for investigation
 
 ---
 
@@ -81,7 +83,7 @@ This project builds a data-driven system that flags abnormal billing behavior at
 
 The Power BI dashboard contains three pages:
 
-- **Executive Summary** → High-level KPIs and Top 10 High-Risk Providers
+- **Executive Summary** → High-level KPIs + Top 10 High-Risk Providers
 - **Provider Investigation** → Detailed provider table + scatter analysis
 - **Recommendations** → Actionable investigation priorities
 
@@ -96,10 +98,43 @@ The Power BI dashboard contains three pages:
 
 ---
 
+## Project Structure
+
+```text
+Healthcare-Claims-Fraud-Detection/
+│
+├── README.md
+│
+├── Data/
+│   ├── raw/
+│   │   ├── Train.csv
+│   │   ├── Train_Beneficiarydata.csv
+│   │   └── Train_Inpatientdata.csv
+│   │
+│   └── processed/
+│       ├── Fraud_vs_NonFraud_Comparison.csv
+│       ├── Provider_Risk_Ranking_Full.csv
+│       └── Top_30_High_Risk_Providers.csv
+│
+├── Notebooks/
+│   ├── 01_Data_Cleaning.ipynb
+│   └── 02_Provider_Risk_Analysis.ipynb
+│
+├── Dashboard/
+│   └── Healthcare_FWA_dashboard.pbix
+│    
+├── Reports/
+│   └── Healthcare_Claims_FWA_Analysis_Report.pdf
+│
+└── Assets/
+    └── Icons/
+
+---
+
 ## Limitations
 
 - Limited control for provider specialty and case-mix
-- Recoverable Spend is an estimate (not confirmed overpayment)
+- Recoverable Spend is an estimate based on peer benchmarks
 - Fraud labels may not capture all actual fraud cases
 - Limited time-based trend analysis
 
@@ -114,45 +149,13 @@ The Power BI dashboard contains three pages:
 
 ---
 
-## Project Structure
-
-```text
-Healthcare-Claims-Fraud-Detection/
-│
-├── README.md
-│
-├── Data/
-│   ├── raw/
-│   │   ├── Train.csv
-│   │   ├── Train_Beneficiarydata.csv
-│   │   ├── Train_Inpatientdata.csv
-│   │   └── Train_Outpatientdata.csv
-│   │
-│   └── processed/
-│       ├── final_claims_data.csv
-│       ├── Fraud_vs_NonFraud_Comparison.csv
-│       ├── Provider_Risk_Ranking_Full.csv
-│       └── Top_30_High_Risk_Providers.csv
-│
-├── Notebooks/
-│   ├── Data_Cleaning.ipynb
-│   └── Provider_Risk_Analysis.ipynb
-│
-├── Reports/
-│   └── HealthCare_Claims_FWA_Analysis_Report.pdf
-│
-├── Icons/
-│
-├── Healthcare_FWA_dashboard.pbix
-└── Healthcare_FWA_Dashboard.pdf
-
----
-
 ## How to Reproduce
 
 1. Clone this repository
 2. Download the dataset from Mendeley
 3. Run the Python notebooks in sequence
+(01_Data_Cleaning.ipynb -
+ 02_Provider_Risk_Analysis.ipynb)
 4. Open the Power BI file and refresh the data
 
 ---
