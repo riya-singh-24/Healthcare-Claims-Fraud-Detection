@@ -3,3 +3,6 @@ __pycache__
 logs/
 Data/raw/Train_Outpatientdata.csv
 Data/processed/final_claims_data.csv
+desktop.ini
+Desktop.ini
+Thumbs.db
