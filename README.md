@@ -99,7 +99,6 @@ The Power BI dashboard contains three pages:
 ---
 
 ## 📁 Project Structure
-## 📁 Project Structure
 
 ```text
 Healthcare-Claims-Fraud-Detection/
@@ -130,10 +129,8 @@ Healthcare-Claims-Fraud-Detection/
 │
 └── Assets/
     └── Icons/
-
+```
 ---
-'''
-
 
 ## ⚠️ Limitations
 
