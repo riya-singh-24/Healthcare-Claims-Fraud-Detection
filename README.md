@@ -99,8 +99,9 @@ The Power BI dashboard contains three pages:
 ---
 
 ## 📁 Project Structure
+## 📁 Project Structure
 
-'''text
+```text
 Healthcare-Claims-Fraud-Detection/
 │
 ├── README.md
@@ -121,8 +122,8 @@ Healthcare-Claims-Fraud-Detection/
 │   └── 02_Provider_Risk_Analysis.ipynb
 │
 ├── Dashboard/
-│     ├── Healthcare_Claims_Fraud_Detection_Dashboard.pbix
-│     └── Healthcare_Claims_Fraud_Detection_Dashboard.pdf
+│   ├── Healthcare_Claims_Fraud_Detection_Dashboard.pbix
+│   └── Healthcare_Claims_Fraud_Detection_Dashboard.pdf
 │
 ├── Reports/
 │   └── Healthcare_Claims_FWA_Analysis_Report.pdf
@@ -131,6 +132,8 @@ Healthcare-Claims-Fraud-Detection/
     └── Icons/
 
 ---
+'''
+
 
 ## ⚠️ Limitations
 
